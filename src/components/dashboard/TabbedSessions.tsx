@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import { formatActivityType } from '@/lib/format-activity-type';
 import { StravaActivity } from '@/types/strava';
 
 interface TabbedSessionsProps {
@@ -83,6 +84,8 @@ export default function TabbedSessions({ activities }: TabbedSessionsProps) {
           {activityTypes.map((type) => {
             const isSelected = activeTab === type;
             const isMostPopular = defaultTab === type;
+            const activityType = groupedActivities[type][0]?.type ?? type;
+
             return (
               <button
                 key={type}
@@ -93,8 +96,8 @@ export default function TabbedSessions({ activities }: TabbedSessionsProps) {
                     : 'bg-gray-50 border-gray-100 text-gray-400 hover:bg-white hover:border-gray-200 hover:text-gray-900'
                 }`}
               >
-                <span>
-                  {type === 'RUN' ? '🏃‍♂️ Run' : type === 'RIDE' ? '🚴‍♂️ Ride' : type === 'WEIGHTTRAINING' ? '💪 Strength' : type}
+                <span className="normal-case">
+                  {type === 'RUN' ? '🏃‍♂️ Run' : type === 'RIDE' ? '🚴‍♂️ Ride' : type === 'WEIGHTTRAINING' ? '💪 Strength' : formatActivityType(activityType)}
                 </span>
                 <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
                   isSelected ? 'bg-white/20 text-white' : 'bg-gray-200/60 text-gray-500'
