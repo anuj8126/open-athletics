@@ -119,7 +119,7 @@ export default function TabbedSessions({ activities }: TabbedSessionsProps) {
         </h3>
       </div>
 
-      <div className="grid gap-3">
+      <div key={activeTab} className="grid gap-3 motion-safe:animate-session-fade-in">
         {currentActivities.slice(0, currentLimit).map((activity: StravaActivity) => (
           <div
             key={activity.id}
